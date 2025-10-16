@@ -1,5 +1,5 @@
-export CARLA_ROOT=/path/to/CARLA/root
-export WORK_DIR=/path/to/simlingo
+export CARLA_ROOT=/home/czg/CARLA_0.9.15
+export WORK_DIR=/media/czg/R8t/simlingo
 export PYTHONPATH=$PYTHONPATH:${WORK_DIR}
 export PYTHONPATH=$PYTHONPATH:${CARLA_ROOT}/PythonAPI
 export PYTHONPATH=$PYTHONPATH:${CARLA_ROOT}/PythonAPI/carla

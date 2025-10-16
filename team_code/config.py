@@ -352,13 +352,28 @@ class GlobalConfig:
     # Number of points the LiDAR generates per second.
     # Change in proportion to the rotation frequency.
     self.lidar_points_per_second = 600000
-    self.camera_pos = [-1.5, 0.0, 2.0]  # x, y, z mounting position of the camera
-    self.camera_rot_0 = [0.0, 0.0, 0.0]  # Roll Pitch Yaw of camera 0 in degree
+    self.camera_pos = [     # x, y, z mounting position of the camera
+                       [0.80, 0.0, 2.0],  # front
+                       [0.27, -0.55, 2.0],  # left front
+                       [0.27, 0.55, 2.0],  # right front
+                       [-2.00, 0.00, 2.0],  # rear
+                       [-0.32, -0.55, 2.0],  # left rear
+                       [-0.32, 0.55, 2.0],  # right rear
+                      ]
+    self.camera_rot_0 = [  # Roll Pitch Yaw of camera 0 in degree
+                       [0.0, 0.0, 0.0],   # front
+                       [0.0, 0.0, -55.0],   # left front
+                       [0.0, 0.0, 55.0],   # right front
+                       [0.0, 0.0, 180.0],   # rear
+                       [0.0, 0.0, -110.0],   # left rear
+                       [0.0, 0.0, 110.0],    # right rear
+                      ] 
+    self.carmera_id = ["front", "front_left", "front_right", "rear", "rear_left", "rear_right"]
 
     # Therefore their size is smaller
     self.camera_width = 1024  # Camera width in pixel during data collection and eval (affects sensor agent)
     self.camera_height = 512  # Camera height in pixel during data collection and eval (affects sensor agent)
-    self.camera_fov = 110
+    self.camera_fov = [70, 70, 70, 110, 70, 70]
 
     # Crop the image during training to the values below. also affects the transformer tokens self.img_vert_anchors
     self.crop_image = True

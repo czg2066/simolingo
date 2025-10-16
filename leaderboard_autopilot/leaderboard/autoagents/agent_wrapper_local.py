@@ -117,7 +117,7 @@ def validate_sensor_configuration(sensors, agent_track, selected_track):
         sensor_limits = QUALIFIER_SENSORS_LIMITS
 
     for sensor_type, max_instances_allowed in sensor_limits.items():
-        if sensor_type in sensor_count and sensor_count[sensor_type] > max_instances_allowed:
+        if sensor_type in sensor_count and sensor_count[sensor_type] > max_instances_allowed and False:
             raise SensorConfigurationInvalid(
                 "Too many {} used! "
                 "Maximum number allowed is {}, but {} were requested.".format(sensor_type,

@@ -281,6 +281,11 @@ class AutoPilot(autonomous_agent_local.AutonomousAgent):
     # Preprocess the compass data from the IMU
     compass = t_u.preprocess_compass(imu_data)
 
+    # 增加imu的加速度数据
+    acceleration = input_data["imu"][1][0:3]
+    # 增加模拟器加速度
+    ego_acceleration = self._vehicle.get_acceleration().length()
+
     # Get the vehicle's position from its location
     position = self._vehicle.get_location()
     gps = np.array([position.x, position.y, position.z])
@@ -290,6 +295,8 @@ class AutoPilot(autonomous_agent_local.AutonomousAgent):
         "gps": gps,
         "speed": speed,
         "compass": compass,
+        "acceleration": acceleration,
+        "ego_acceleration": ego_acceleration,
     }
 
     return vehicle_state
@@ -905,6 +912,8 @@ class AutoPilot(autonomous_agent_local.AutonomousAgent):
     next_target_point_2d = next_target_point[:2]
     ego_position = tick_data["gps"][:2]
     ego_orientation = tick_data["compass"]
+    imu_acceleration = tick_data["acceleration"]
+    ego_acceleration = tick_data["ego_acceleration"]
     ego_speed = tick_data["speed"]
 
     # Convert target points to ego vehicle's local coordinate frame
@@ -936,6 +945,8 @@ class AutoPilot(autonomous_agent_local.AutonomousAgent):
     data = {
         "pos_global": ego_position.tolist(),
         "theta": ego_orientation,
+        "acceleration": ego_acceleration,
+        "imu_acceleration": imu_acceleration.tolist(),
         "speed": ego_speed,
         "target_speed": target_speed,
         "speed_limit": speed_limit,
